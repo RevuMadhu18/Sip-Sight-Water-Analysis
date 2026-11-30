@@ -1,0 +1,1042 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sip Sight Water – India Water Bottle Distribution Analysis</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.7;background:#f7f8fa;color:#1f2328}
+  .wrap{max-width:860px;margin:0 auto;padding:32px 20px 60px}
+
+  /* ── Header ── */
+  .hero{background:#1a3a5c;color:#fff;border-radius:10px;padding:36px 32px 28px;margin-bottom:36px}
+  .hero h1{font-size:26px;font-weight:700;margin-bottom:6px;line-height:1.3}
+  .hero p{color:#a8c4e0;font-size:14px;margin-top:4px}
+  .hero .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .badge{background:rgba(255,255,255,0.12);border-radius:20px;padding:4px 14px;font-size:12px;color:#cde}
+
+  /* ── TOC ── */
+  .toc{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:20px 24px;margin-bottom:36px}
+  .toc h2{font-size:15px;font-weight:700;margin-bottom:12px;color:#1a3a5c}
+  .toc ol{padding-left:20px}
+  .toc li{margin-bottom:5px;font-size:13px}
+  .toc a{color:#3b82d4;text-decoration:none}
+  .toc a:hover{text-decoration:underline}
+
+  /* ── Sections ── */
+  .section{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:28px 28px 24px;margin-bottom:28px}
+  .section-tag{font-size:11px;font-weight:700;letter-spacing:1px;color:#3b82d4;text-transform:uppercase;margin-bottom:6px}
+  .section h2{font-size:20px;font-weight:700;color:#122038;margin-bottom:4px}
+  .section .sub{font-size:13px;color:#57606a;margin-bottom:20px}
+  h3{font-size:15px;font-weight:700;color:#1a3a5c;margin:22px 0 8px}
+  h4{font-size:13px;font-weight:700;color:#273242;margin:16px 0 6px}
+  p{margin-bottom:10px;color:#1f2328}
+
+  /* ── KPI row ── */
+  .kpi-row{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 20px}
+  .kpi{background:#f0f6ff;border:1px solid #c8daf5;border-radius:8px;padding:14px 18px;flex:1;min-width:130px;text-align:center}
+  .kpi .num{font-size:28px;font-weight:700;color:#2A6FDB;line-height:1.1}
+  .kpi .lbl{font-size:11px;color:#57606a;margin-top:4px}
+  .kpi.green .num{color:#2EB8BE}
+  .kpi.amber .num{color:#F59F42}
+  .kpi.purple .num{color:#7c5cd8}
+
+  /* ── Tables ── */
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0 18px}
+  th{background:#1a3a5c;color:#fff;padding:9px 12px;text-align:left;font-weight:600}
+  td{padding:8px 12px;border-bottom:1px solid #e5e7eb;vertical-align:top}
+  tr:nth-child(even) td{background:#f7f8fa}
+  tr:hover td{background:#eef4ff}
+  .rank{font-weight:700;color:#3b82d4;text-align:center}
+  td.hi{font-weight:700;color:#2A6FDB}
+
+  /* ── Code blocks ── */
+  pre{background:#0f1c2e;color:#a8d9ff;padding:18px 20px;border-radius:7px;overflow-x:auto;font-size:12px;line-height:1.6;margin:10px 0 16px;font-family:"Consolas","Courier New",monospace}
+  code{font-family:"Consolas","Courier New",monospace;background:#eef4ff;padding:1px 5px;border-radius:3px;font-size:12px;color:#1a3a5c}
+  .kw{color:#79c0ff}  /* SQL keyword */
+  .fn{color:#ffa657}  /* function */
+  .cm{color:#8b949e;font-style:italic}  /* comment */
+  .str{color:#a5d6ff}  /* string */
+  .num-c{color:#79c0ff}  /* number */
+
+  /* ── Charts (SVG bar) ── */
+  .chart-wrap{margin:14px 0 20px}
+  .bar-row{display:flex;align-items:center;margin-bottom:6px;gap:8px}
+  .bar-label{width:160px;font-size:12px;color:#273242;text-align:right;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar-label.wide{width:200px}
+  .bar-track{flex:1;background:#e5e7eb;border-radius:3px;height:18px;position:relative}
+  .bar-fill{height:18px;border-radius:3px;display:flex;align-items:center;padding-right:6px;justify-content:flex-end}
+  .bar-val{font-size:11px;font-weight:700;color:#fff;white-space:nowrap}
+  .bar-val.dark{color:#273242}
+  .chart-title{font-size:13px;font-weight:700;color:#1a3a5c;margin-bottom:8px}
+
+  /* Donut SVG */
+  .donut-wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin:14px 0 20px}
+  .donut-legend{flex:1;min-width:160px}
+  .legend-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:13px}
+  .dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+
+  /* ── Callout boxes ── */
+  .callout{border-left:4px solid #3b82d4;background:#f0f6ff;padding:12px 16px;border-radius:0 6px 6px 0;margin:12px 0 16px;font-size:13px}
+  .callout.warn{border-color:#F59F42;background:#fff9f0}
+  .callout.tip{border-color:#2EB8BE;background:#f0fafa}
+  .callout.danger{border-color:#e74c3c;background:#fff5f5}
+  .callout strong{display:block;margin-bottom:3px;font-size:13px}
+
+  /* ── Step list ── */
+  .steps{list-style:none;padding:0;margin:10px 0 16px;counter-reset:step}
+  .steps li{counter-increment:step;padding:8px 12px 8px 44px;position:relative;border-bottom:1px solid #f0f2f5;font-size:13px}
+  .steps li::before{content:counter(step);position:absolute;left:12px;top:8px;background:#2A6FDB;color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;line-height:22px;text-align:center}
+
+  /* ── Tag ── */
+  .tag{display:inline-block;border-radius:4px;padding:2px 8px;font-size:11px;font-weight:600;margin-right:4px}
+  .tag.high{background:#fde8e8;color:#c0392b}
+  .tag.med{background:#fef3cd;color:#8a6500}
+  .tag.sql{background:#e0f0ff;color:#1a5fa8}
+  .tag.py{background:#fff3e0;color:#9a4800}
+  .tag.pbi{background:#ede7f6;color:#4a1a7f}
+
+  /* ── Insight card ── */
+  .insight-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:16px 0}
+  .insight-card{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:8px;padding:16px}
+  .insight-card .ico{font-size:22px;margin-bottom:8px}
+  .insight-card h4{font-size:13px;font-weight:700;color:#1a3a5c;margin:0 0 6px}
+  .insight-card p{font-size:12px;color:#57606a;margin:0}
+
+  hr{border:none;border-top:1px solid #e5e7eb;margin:24px 0}
+
+  /* ── Footer ── */
+  .footer{text-align:center;font-size:11px;color:#57606a;border-top:1px solid #e5e7eb;padding-top:16px;margin-top:40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+
+<div class="hero">
+  <div class="section-tag" style="color:#a8c4e0">SIP SIGHT WATER · INDIA DISTRIBUTION ANALYSIS</div>
+  <h1>Water Bottle Distribution<br />Across Indian States &amp; UTs</h1>
+  <p>SQL · Python · Power BI · Beginner-friendly, step-by-step</p>
+  <div class="badges">
+    <span class="badge">36 States &amp; UTs</span>
+    <span class="badge">5 Pack Sizes</span>
+    <span class="badge">49 M cases/month</span>
+    <span class="badge">MySQL 8</span>
+    <span class="badge">Pandas · Seaborn</span>
+    <span class="badge">Power BI Desktop</span>
+  </div>
+</div>
+
+
+<div class="toc">
+  <h2>📋 Table of Contents</h2>
+  <ol>
+    <li><a href="#s1">Part 1 — Dataset Inspection &amp; Cleaning</a></li>
+    <li><a href="#s2">Part 2 — Q1: Highest Monthly Sales by State</a></li>
+    <li><a href="#s3">Part 3 — Q2: Best-Selling Bottle Size</a></li>
+    <li><a href="#s4">Part 4 — Q3: States with Highest 1L Demand</a></li>
+    <li><a href="#s5">Part 5 — Q4: Bisleri's Estimated Market Share</a></li>
+    <li><a href="#s6">Part 6 — Q5: Distributor Coverage by State</a></li>
+    <li><a href="#s7">Part 7 — Q6: Main Demand Drivers</a></li>
+    <li><a href="#s8">Part 8 — Power BI Dashboard Guide</a></li>
+    <li><a href="#s9">Part 9 — Final Business Insights &amp; Recommendations</a></li>
+  </ol>
+</div>
+
+
+<div class="section" id="s1">
+  <div class="section-tag">Part 1</div>
+  <h2>Dataset Inspection &amp; Cleaning</h2>
+  <p class="sub">Understanding what we have before touching any numbers</p>
+
+  <h3>1.1 Workbook Overview</h3>
+  <p>The Excel file contains <strong>one workbook with four sheets</strong>. Each sheet becomes its own SQL table.</p>
+
+  <table>
+    <tr><th>Sheet Name</th><th>SQL Table Name</th><th>Rows</th><th>What it holds</th></tr>
+    <tr><td><code>State_SKU_Distribution</code></td><td><code>state_sku_distribution</code></td><td>36 + 1 TOTAL</td><td>Monthly cases, pack mix and brand shares for every state and UT</td></tr>
+    <tr><td><code>Bottle_Size_Analysis</code></td><td><code>bottle_size_sales</code></td><td>5</td><td>MRP, national share and channels for each pack size (250ml to 20L)</td></tr>
+    <tr><td><code>Problem_Statements</code></td><td><code>distribution_problems</code></td><td>6</td><td>Operational problems, severity and recommended fixes</td></tr>
+    <tr><td><code>SQL_Queries</code></td><td>reference only</td><td>6</td><td>Six ready-made queries explained in the deck</td></tr>
+  </table>
+
+  <div class="callout">
+    <strong>📌 Important — Units</strong>
+    All volume figures are in <strong>thousands of cases (k)</strong>. When you see 4,250, that means 4.25 million cases per month. The all-India total is 49,000k = 49 million cases.
+  </div>
+
+  <h3>1.2 Column Dictionary — <code>state_sku_distribution</code></h3>
+  <p>This is the main table with 18 columns and 36 rows (one row per state or UT).</p>
+
+  <table>
+    <tr><th>#</th><th>Column Name</th><th>Data Type</th><th>What it means in plain language</th></tr>
+    <tr><td class="rank">1</td><td><code>state_id</code></td><td>VARCHAR(10)</td><td>Unique code for each state, e.g. ST-01. This is the primary key — no duplicates allowed.</td></tr>
+    <tr><td class="rank">2</td><td><code>state_ut_name</code></td><td>VARCHAR(60)</td><td>Full name of the state or Union Territory, e.g. Maharashtra, Delhi (NCT).</td></tr>
+    <tr><td class="rank">3</td><td><code>region</code></td><td>VARCHAR(20)</td><td>Geographical grouping: North, South, West &amp; Central, or East &amp; Northeast.</td></tr>
+    <tr><td class="rank">4</td><td><code>category</code></td><td>VARCHAR(20)</td><td>Whether it is a State or a Union Territory.</td></tr>
+    <tr><td class="rank">5</td><td><code>total_monthly_cases_k</code></td><td>INT</td><td>Total water bottle cases sold per month in that state (in thousands). The key volume metric.</td></tr>
+    <tr><td class="rank">6</td><td><code>share_250ml</code></td><td>DECIMAL(4,2)</td><td>Fraction of monthly cases that are 250ml bottles. E.g. 0.14 means 14%.</td></tr>
+    <tr><td class="rank">7</td><td><code>share_500ml</code></td><td>DECIMAL(4,2)</td><td>Fraction of monthly cases that are 500ml bottles.</td></tr>
+    <tr><td class="rank">8</td><td><code>share_1l</code></td><td>DECIMAL(4,2)</td><td>Fraction of monthly cases that are 1-litre bottles. This is the dominant pack size nationally.</td></tr>
+    <tr><td class="rank">9</td><td><code>share_2l</code></td><td>DECIMAL(4,2)</td><td>Fraction of monthly cases that are 2-litre bottles.</td></tr>
+    <tr><td class="rank">10</td><td><code>share_20l_bulk</code></td><td>DECIMAL(4,2)</td><td>Fraction of monthly cases that are 20-litre bulk water jars (refillable office/home dispensers).</td></tr>
+    <tr><td class="rank">11</td><td><code>top_selling_pack_size</code></td><td>VARCHAR(10)</td><td>The pack size with the biggest share in that state (mostly 1L).</td></tr>
+    <tr><td class="rank">12</td><td><code>bisleri_share</code></td><td>DECIMAL(4,2)</td><td>Fraction of cases sold under the Bisleri brand.</td></tr>
+    <tr><td class="rank">13</td><td><code>kinley_share</code></td><td>DECIMAL(4,2)</td><td>Fraction of cases sold under the Kinley brand (Coca-Cola).</td></tr>
+    <tr><td class="rank">14</td><td><code>aquafina_share</code></td><td>DECIMAL(4,2)</td><td>Fraction of cases sold under the Aquafina brand (PepsiCo).</td></tr>
+    <tr><td class="rank">15</td><td><code>campa_sure_share</code></td><td>DECIMAL(4,2)</td><td>Fraction of cases sold under Campa Sure / other local brands.</td></tr>
+    <tr><td class="rank">16</td><td><code>dominant_brand</code></td><td>VARCHAR(20)</td><td>The brand with the highest share in that state.</td></tr>
+    <tr><td class="rank">17</td><td><code>distributor_count</code></td><td>INT</td><td>Number of active distributors operating in the state. National total: 7,764.</td></tr>
+    <tr><td class="rank">18</td><td><code>key_demand_driver</code></td><td>VARCHAR(200)</td><td>Short text describing the main reason people buy bottled water there (tourism, offices, events, etc.).</td></tr>
+  </table>
+
+  <h3>1.3 Data Quality Checks</h3>
+  <table>
+    <tr><th>Issue Type</th><th>What to Look For</th><th>What Was Found</th><th>Action to Take</th></tr>
+    <tr><td>Missing values</td><td>NULL or empty cells</td><td>No NULLs in any brand share or volume column (<code>COUNT(*) WHERE bisleri_share IS NULL = 0</code>)</td><td>No action needed</td></tr>
+    <tr><td>TOTAL row</td><td>A row summarising all others</td><td>Sheet has a TOTAL row with <code>state_id = 'TOTAL'</code></td><td><strong>Delete it before SQL import</strong> — it inflates every SUM</td></tr>
+    <tr><td>Title rows</td><td>Rows above the header</td><td>Sheet has 3 title rows above the column names (headers sit on row 4)</td><td>Delete rows 1–3 before importing to SQL or Power BI</td></tr>
+    <tr><td>Wrong data types</td><td>Shares stored as text</td><td>Share columns may import as text in Power BI</td><td>Change to Decimal Number in Power Query</td></tr>
+    <tr><td>Duplicate records</td><td>Same state_id twice</td><td>None — PRIMARY KEY prevents this</td><td>No action needed</td></tr>
+  </table>
+
+  <h3>1.4 Cleaning Steps Explained</h3>
+  <ol class="steps">
+    <li><strong>Open the sheet</strong> — Load <code>State_SKU_Distribution</code> in Excel or Power Query.</li>
+    <li><strong>Remove title rows</strong> — Delete the 3 rows above the column headers (the sheet title and sub-title lines). Do this <em>before</em> promoting headers.</li>
+    <li><strong>Promote headers</strong> — Make row 4 (column names) the actual header row.</li>
+    <li><strong>Remove TOTAL row</strong> — Filter out the row where <code>state_id = 'TOTAL'</code>. After removal you should have exactly 36 data rows.</li>
+    <li><strong>Fix data types</strong> — Change all <code>share_*</code> columns from text/general to Decimal Number. Change <code>total_monthly_cases_k</code> and <code>distributor_count</code> to Whole Number.</li>
+    <li><strong>Verify row count</strong> — Run <code>SELECT COUNT(*) FROM state_sku_distribution;</code> — expect 36.</li>
+    <li><strong>No value imputation</strong> — All fields are populated; no made-up values are needed.</li>
+  </ol>
+
+  <h3>1.5 Python — Load &amp; Inspect</h3>
+  <pre><span class="cm"># ── STEP 1: Import libraries ──────────────────────────────────</span>
+<span class="kw">import</span> pandas <span class="kw">as</span> pd          <span class="cm"># pandas: the main table tool, like Excel in Python</span>
+<span class="kw">import</span> numpy <span class="kw">as</span> np           <span class="cm"># numpy: fast maths on columns</span>
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt  <span class="cm"># matplotlib: drawing charts</span>
+<span class="kw">import</span> seaborn <span class="kw">as</span> sns        <span class="cm"># seaborn: prettier statistical charts</span>
+
+<span class="cm"># ── STEP 2: Load the Excel file ───────────────────────────────</span>
+<span class="cm"># read_excel reads one sheet; header=3 tells it row 4 (index 3) is the header</span>
+df = pd.read_excel(<span class="str">'SipSight_Water.xlsx'</span>,
+                   sheet_name=<span class="str">'State_SKU_Distribution'</span>,
+                   header=<span class="num-c">3</span>)
+
+<span class="cm"># ── STEP 3: Remove the TOTAL row ──────────────────────────────</span>
+<span class="cm"># Keep only rows where state_id is NOT 'TOTAL'</span>
+df = df[df[<span class="str">'state_id'</span>] != <span class="str">'TOTAL'</span>].reset_index(drop=<span class="kw">True</span>)
+
+<span class="cm"># ── STEP 4: Inspect shape and column names ────────────────────</span>
+<span class="fn">print</span>(df.shape)          <span class="cm"># Should print (36, 18) — 36 rows, 18 columns</span>
+<span class="fn">print</span>(df.columns.tolist()) <span class="cm"># Lists all column names</span>
+<span class="fn">print</span>(df.dtypes)         <span class="cm"># Shows data type of every column</span>
+<span class="fn">print</span>(df.isnull().sum()) <span class="cm"># Counts missing values per column; should all be 0</span>
+df.head(<span class="num-c">3</span>)               <span class="cm"># Peek at the first 3 rows</span></pre>
+</div>
+
+
+<div class="section" id="s2">
+  <div class="section-tag">Part 2 · Question 1</div>
+  <h2>Which Indian State Has the Highest Monthly Water Bottle Sales?</h2>
+  <p class="sub">Rank all 36 states and UTs by monthly cases and find the top 10</p>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="num">4,250k</div><div class="lbl">🥇 Maharashtra</div></div>
+    <div class="kpi green"><div class="num">3,900k</div><div class="lbl">🥈 Uttar Pradesh</div></div>
+    <div class="kpi amber"><div class="num">3,450k</div><div class="lbl">🥉 Tamil Nadu</div></div>
+    <div class="kpi purple"><div class="num">~56%</div><div class="lbl">Top 10 share of India</div></div>
+  </div>
+
+  <h3>Top 10 States by Monthly Cases — Bar Chart</h3>
+  <div class="chart-wrap">
+    <div class="chart-title">Monthly Cases (k) — Top 10 States</div>
+    <div class="bar-row"><div class="bar-label">Maharashtra</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#2A6FDB"><span class="bar-val">4,250</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Uttar Pradesh</div><div class="bar-track"><div class="bar-fill" style="width:91.8%;background:#2A6FDB"><span class="bar-val">3,900</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Tamil Nadu</div><div class="bar-track"><div class="bar-fill" style="width:81.2%;background:#3b82d4"><span class="bar-val">3,450</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Karnataka</div><div class="bar-track"><div class="bar-fill" style="width:75.3%;background:#3b82d4"><span class="bar-val">3,200</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Gujarat</div><div class="bar-track"><div class="bar-fill" style="width:69.4%;background:#5a9fd4"><span class="bar-val">2,950</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Delhi (NCT)</div><div class="bar-track"><div class="bar-fill" style="width:67.1%;background:#5a9fd4"><span class="bar-val">2,850</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">West Bengal</div><div class="bar-track"><div class="bar-fill" style="width:61.2%;background:#7cb9e8"><span class="bar-val">2,600</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Telangana</div><div class="bar-track"><div class="bar-fill" style="width:57.6%;background:#7cb9e8"><span class="bar-val">2,450</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Rajasthan</div><div class="bar-track"><div class="bar-fill" style="width:54.1%;background:#9acfed"><span class="bar-val">2,300</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Andhra Pradesh</div><div class="bar-track"><div class="bar-fill" style="width:50.6%;background:#9acfed"><span class="bar-val">2,150</span></div></div></div>
+  </div>
+
+  <h3><span class="tag sql">SQL</span> Query — Q1</h3>
+  <pre><span class="cm">-- Q1: Rank all states by monthly cases, show top 10</span>
+<span class="kw">SELECT</span>
+  state_ut_name,         <span class="cm">-- Column 1: state name</span>
+  region,                <span class="cm">-- Column 2: which region it belongs to</span>
+  total_monthly_cases_k, <span class="cm">-- Column 3: total cases in thousands</span>
+  <span class="fn">RANK</span>() <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> total_monthly_cases_k <span class="kw">DESC</span>) <span class="kw">AS</span> national_rank
+                         <span class="cm">-- RANK(): assigns position 1=highest, 2=second, etc.</span>
+                         <span class="cm">-- OVER (ORDER BY ... DESC): ranks from biggest to smallest</span>
+<span class="kw">FROM</span>  state_sku_distribution
+<span class="kw">ORDER BY</span> total_monthly_cases_k <span class="kw">DESC</span>  <span class="cm">-- Sort so rank 1 appears first</span>
+<span class="kw">LIMIT</span> <span class="num-c">10</span>;                             <span class="cm">-- Keep only the top 10 rows</span></pre>
+
+  <h4>How to Read the SQL</h4>
+  <table>
+    <tr><th>Command</th><th>Plain English Meaning</th></tr>
+    <tr><td><code>SELECT</code></td><td>Pick these specific columns from the table</td></tr>
+    <tr><td><code>RANK() OVER (...)</code></td><td>Give each row a rank number based on the ORDER inside the brackets, without changing the actual data</td></tr>
+    <tr><td><code>ORDER BY ... DESC</code></td><td>Sort results from highest to lowest (DESC = descending)</td></tr>
+    <tr><td><code>LIMIT 10</code></td><td>Stop after showing 10 rows</td></tr>
+  </table>
+
+  <h3><span class="tag py">Python</span> Code — Q1</h3>
+  <pre><span class="cm"># ── Q1: Top 10 states by monthly cases ────────────────────────</span>
+
+<span class="cm"># Sort the dataframe by total_monthly_cases_k, biggest first</span>
+top10 = df.sort_values(<span class="str">'total_monthly_cases_k'</span>, ascending=<span class="kw">False</span>).head(<span class="num-c">10</span>)
+<span class="cm"># .sort_values() = like ORDER BY in SQL</span>
+<span class="cm"># ascending=False = biggest first (like DESC)</span>
+<span class="cm"># .head(10) = keep only the first 10 rows (like LIMIT 10)</span>
+
+<span class="cm"># Add a rank column (1 = highest)</span>
+top10[<span class="str">'rank'</span>] = range(<span class="num-c">1</span>, <span class="num-c">11</span>)
+
+<span class="cm"># ── Draw the bar chart ────────────────────────────────────────</span>
+fig, ax = plt.subplots(figsize=(<span class="num-c">10</span>, <span class="num-c">6</span>))
+<span class="cm"># barh = horizontal bar chart (easier to read state names)</span>
+ax.barh(top10[<span class="str">'state_ut_name'</span>][::-<span class="num-c">1</span>],  <span class="cm"># [::-1] flips so rank 1 is on top</span>
+        top10[<span class="str">'total_monthly_cases_k'</span>][::-<span class="num-c">1</span>],
+        color=<span class="str">'#2A6FDB'</span>)
+ax.set_xlabel(<span class="str">'Monthly Cases (thousands)'</span>)
+ax.set_title(<span class="str">'Top 10 States by Monthly Water Bottle Cases'</span>)
+<span class="cm"># Add data labels at end of each bar</span>
+<span class="kw">for</span> i, (val, name) <span class="kw">in</span> <span class="fn">enumerate</span>(
+        zip(top10[<span class="str">'total_monthly_cases_k'</span>][::-<span class="num-c">1</span>],
+            top10[<span class="str">'state_ut_name'</span>][::-<span class="num-c">1</span>])):
+    ax.text(val + <span class="num-c">30</span>, i, <span class="fn">f</span><span class="str">'{val:,}'</span>, va=<span class="str">'center'</span>, fontsize=<span class="num-c">9</span>)
+plt.tight_layout()
+plt.savefig(<span class="str">'q1_top10_states.png'</span>, dpi=<span class="num-c">150</span>)
+plt.show()</pre>
+
+  <div class="callout tip">
+    <strong>💡 Business Insight — Q1</strong>
+    Maharashtra, Uttar Pradesh and Tamil Nadu are the top 3 and together sell about 11,600k cases per month — nearly 24% of the entire country. The top 10 states hold approximately 56% of national volume. Focus distribution investments here first.
+  </div>
+</div>
+
+
+<div class="section" id="s3">
+  <div class="section-tag">Part 3 · Question 2</div>
+  <h2>Which Bottle Size Is Selling the Most in India?</h2>
+  <p class="sub">Compare 250ml, 500ml, 1L, 2L and 20L bulk jars nationwide</p>
+
+  <h3>Pack Size — Total Estimated Monthly Cases &amp; Market Share</h3>
+  <table>
+    <tr><th>Pack Size</th><th>Estimated Cases (k/month)</th><th>Market Share %</th><th>Sales Rank</th></tr>
+    <tr><td class="hi">1 Litre (1L)</td><td class="hi">17,607</td><td class="hi">35.9%</td><td class="rank">🥇 1st</td></tr>
+    <tr><td>500ml</td><td>11,466</td><td>23.4%</td><td class="rank">2nd</td></tr>
+    <tr><td>250ml</td><td>7,791</td><td>15.9%</td><td class="rank">3rd</td></tr>
+    <tr><td>20L Bulk Jar</td><td>7,154</td><td>14.6%</td><td class="rank">4th</td></tr>
+    <tr><td>2 Litre (2L)</td><td>4,949</td><td>10.1%</td><td class="rank">5th</td></tr>
+    <tr><td><strong>TOTAL</strong></td><td><strong>48,967 ≈ 49,000</strong></td><td><strong>100%</strong></td><td></td></tr>
+  </table>
+
+  <div class="callout">
+    <strong>📌 How these numbers are calculated</strong>
+    Each state's share column × that state's total monthly cases gives the cases for that pack. Sum across all 36 states = national estimated cases. These are <em>estimated / modelled</em> figures, not audited sales data.
+  </div>
+
+  <h3>Donut Chart — Pack Size Mix</h3>
+  <div class="donut-wrap">
+    <svg width="160" height="160">
+      
+      
+      <circle cx="80" cy="80" r="55" fill="none" stroke="#e5e7eb" stroke-width="28"></circle>
+      
+      <circle cx="80" cy="80" r="55" fill="none" stroke="#2A6FDB" stroke-width="28" transform="rotate(-90 80 80)"></circle>
+      
+      <circle cx="80" cy="80" r="55" fill="none" stroke="#3b82d4" stroke-width="28" transform="rotate(-90 80 80)"></circle>
+      
+      <circle cx="80" cy="80" r="55" fill="none" stroke="#7cb9e8" stroke-width="28" transform="rotate(-90 80 80)"></circle>
+      
+      <circle cx="80" cy="80" r="55" fill="none" stroke="#F59F42" stroke-width="28" transform="rotate(-90 80 80)"></circle>
+      
+      <circle cx="80" cy="80" r="55" fill="none" stroke="#2EB8BE" stroke-width="28" transform="rotate(-90 80 80)"></circle>
+      <circle cx="80" cy="80" r="41" fill="#fff"></circle>
+      <text x="80" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#2A6FDB">1L</text>
+      <text x="80" y="91" text-anchor="middle" font-size="10" fill="#57606a">35.9%</text>
+    </svg>
+    <div class="donut-legend">
+      <div class="legend-row"><div class="dot" style="background:#2A6FDB"></div><strong>1L — 35.9%</strong> (17,607k cases)</div>
+      <div class="legend-row"><div class="dot" style="background:#3b82d4"></div>500ml — 23.4% (11,466k cases)</div>
+      <div class="legend-row"><div class="dot" style="background:#7cb9e8"></div>250ml — 15.9% (7,791k cases)</div>
+      <div class="legend-row"><div class="dot" style="background:#F59F42"></div>20L Jar — 14.6% (7,154k cases)</div>
+      <div class="legend-row"><div class="dot" style="background:#2EB8BE"></div>2L — 10.1% (4,949k cases)</div>
+    </div>
+  </div>
+
+  <h3><span class="tag sql">SQL</span> Query — Q2</h3>
+  <pre><span class="cm">-- Q2: Total estimated cases and % share for each bottle size</span>
+<span class="kw">SELECT</span>
+  <span class="str">'250ml'</span> <span class="kw">AS</span> pack_size,
+  <span class="fn">ROUND</span>(<span class="fn">SUM</span>(total_monthly_cases_k * share_250ml), <span class="num-c">0</span>) <span class="kw">AS</span> total_cases_k,
+  <span class="fn">ROUND</span>(<span class="num-c">100</span> * <span class="fn">SUM</span>(total_monthly_cases_k * share_250ml)
+           / <span class="fn">SUM</span>(total_monthly_cases_k), <span class="num-c">1</span>) <span class="kw">AS</span> pct_share
+<span class="kw">FROM</span> state_sku_distribution
+<span class="kw">UNION ALL</span>
+<span class="kw">SELECT</span> <span class="str">'500ml'</span>,
+  <span class="fn">ROUND</span>(<span class="fn">SUM</span>(total_monthly_cases_k * share_500ml), <span class="num-c">0</span>),
+  <span class="fn">ROUND</span>(<span class="num-c">100</span> * <span class="fn">SUM</span>(total_monthly_cases_k * share_500ml) / <span class="fn">SUM</span>(total_monthly_cases_k), <span class="num-c">1</span>)
+<span class="kw">FROM</span> state_sku_distribution
+<span class="kw">UNION ALL</span>
+<span class="kw">SELECT</span> <span class="str">'1L'</span>,
+  <span class="fn">ROUND</span>(<span class="fn">SUM</span>(total_monthly_cases_k * share_1l), <span class="num-c">0</span>),
+  <span class="fn">ROUND</span>(<span class="num-c">100</span> * <span class="fn">SUM</span>(total_monthly_cases_k * share_1l) / <span class="fn">SUM</span>(total_monthly_cases_k), <span class="num-c">1</span>)
+<span class="kw">FROM</span> state_sku_distribution
+<span class="kw">UNION ALL</span>
+<span class="kw">SELECT</span> <span class="str">'2L'</span>,
+  <span class="fn">ROUND</span>(<span class="fn">SUM</span>(total_monthly_cases_k * share_2l), <span class="num-c">0</span>),
+  <span class="fn">ROUND</span>(<span class="num-c">100</span> * <span class="fn">SUM</span>(total_monthly_cases_k * share_2l) / <span class="fn">SUM</span>(total_monthly_cases_k), <span class="num-c">1</span>)
+<span class="kw">FROM</span> state_sku_distribution
+<span class="kw">UNION ALL</span>
+<span class="kw">SELECT</span> <span class="str">'20L Jar'</span>,
+  <span class="fn">ROUND</span>(<span class="fn">SUM</span>(total_monthly_cases_k * share_20l_bulk), <span class="num-c">0</span>),
+  <span class="fn">ROUND</span>(<span class="num-c">100</span> * <span class="fn">SUM</span>(total_monthly_cases_k * share_20l_bulk) / <span class="fn">SUM</span>(total_monthly_cases_k), <span class="num-c">1</span>)
+<span class="kw">FROM</span> state_sku_distribution
+<span class="kw">ORDER BY</span> total_cases_k <span class="kw">DESC</span>;
+
+<span class="cm">-- SUM(cases_k × share) = estimated cases for that pack size (the formula column-by-column)</span>
+<span class="cm">-- UNION ALL stacks 5 SELECT results into one table, one pack per row</span>
+<span class="cm">-- ROUND(..., 1) keeps one decimal place</span></pre>
+
+  <h3><span class="tag py">Python</span> Code — Q2</h3>
+  <pre><span class="cm"># ── Q2: Bottle size comparison ────────────────────────────────</span>
+
+<span class="cm"># Define pack sizes and their share columns</span>
+packs = {<span class="str">'250ml'</span>: <span class="str">'share_250ml'</span>, <span class="str">'500ml'</span>: <span class="str">'share_500ml'</span>,
+         <span class="str">'1L'</span>: <span class="str">'share_1l'</span>, <span class="str">'2L'</span>: <span class="str">'share_2l'</span>, <span class="str">'20L'</span>: <span class="str">'share_20l_bulk'</span>}
+
+<span class="cm"># Calculate estimated cases for each pack: total_cases × share</span>
+results = {}
+<span class="kw">for</span> name, col <span class="kw">in</span> packs.items():
+    results[name] = (df[<span class="str">'total_monthly_cases_k'</span>] * df[col]).sum()
+    <span class="cm"># .sum() adds up across all 36 states, like SQL SUM()</span>
+
+<span class="cm"># Build a DataFrame (table) from the results dictionary</span>
+pack_df = pd.DataFrame.from_dict(results, orient=<span class="str">'index'</span>,
+                                 columns=[<span class="str">'cases_k'</span>])
+pack_df[<span class="str">'pct_share'</span>] = (pack_df[<span class="str">'cases_k'</span>] / pack_df[<span class="str">'cases_k'</span>].sum() * <span class="num-c">100</span>).round(<span class="num-c">1</span>)
+pack_df = pack_df.sort_values(<span class="str">'cases_k'</span>, ascending=<span class="kw">False</span>)
+
+<span class="cm"># Print the table</span>
+<span class="fn">print</span>(pack_df)
+
+<span class="cm"># ── Draw a bar chart ──────────────────────────────────────────</span>
+fig, ax = plt.subplots(figsize=(<span class="num-c">8</span>, <span class="num-c">5</span>))
+colors = [<span class="str">'#2A6FDB'</span>, <span class="str">'#3b82d4'</span>, <span class="str">'#7cb9e8'</span>, <span class="str">'#F59F42'</span>, <span class="str">'#2EB8BE'</span>]
+bars = ax.bar(pack_df.index, pack_df[<span class="str">'cases_k'</span>], color=colors)
+<span class="kw">for</span> bar, pct <span class="kw">in</span> zip(bars, pack_df[<span class="str">'pct_share'</span>]):
+    ax.text(bar.get_x() + bar.get_width()/<span class="num-c">2</span>, bar.get_height() + <span class="num-c">100</span>,
+            <span class="fn">f</span><span class="str">'{pct}%'</span>, ha=<span class="str">'center'</span>, fontsize=<span class="num-c">10</span>, fontweight=<span class="str">'bold'</span>)
+ax.set_ylabel(<span class="str">'Estimated Monthly Cases (k)'</span>)
+ax.set_title(<span class="str">'Pack Size Sales Comparison — All India'</span>)
+plt.tight_layout()
+plt.savefig(<span class="str">'q2_pack_sizes.png'</span>, dpi=<span class="num-c">150</span>)
+plt.show()</pre>
+
+  <div class="callout tip">
+    <strong>💡 Business Insight — Q2</strong>
+    1L is the dominant pack (35.9%) and leads in every single state. 500ml is second at 23.4%. The 2L bottle has the smallest share (10.1%) and is the weakest performer. Any supply-chain decision should prioritise 1L stock first.
+  </div>
+</div>
+
+
+<div class="section" id="s4">
+  <div class="section-tag">Part 4 · Question 3</div>
+  <h2>Which States Have the Highest Demand for 1L Bottles?</h2>
+  <p class="sub">Estimated 1L cases = monthly cases × 1L share; ranked and compared by region</p>
+
+  <h3>Top 10 States by Estimated 1L Cases</h3>
+  <div class="chart-wrap">
+    <div class="chart-title">Estimated 1L Monthly Cases (k)</div>
+    <div class="bar-row"><div class="bar-label">Maharashtra</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#2A6FDB"><span class="bar-val">1,530</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Uttar Pradesh</div><div class="bar-track"><div class="bar-fill" style="width:94.3%;background:#2A6FDB"><span class="bar-val">1,443</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Tamil Nadu</div><div class="bar-track"><div class="bar-fill" style="width:78.9%;background:#3b82d4"><span class="bar-val">1,207.5</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Karnataka</div><div class="bar-track"><div class="bar-fill" style="width:71.1%;background:#3b82d4"><span class="bar-val">1,088</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Gujarat</div><div class="bar-track"><div class="bar-fill" style="width:69.4%;background:#5a9fd4"><span class="bar-val">1,062</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Delhi (NCT)</div><div class="bar-track"><div class="bar-fill" style="width:61.5%;background:#5a9fd4"><span class="bar-val">940.5</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">West Bengal</div><div class="bar-track"><div class="bar-fill" style="width:61.2%;background:#7cb9e8"><span class="bar-val">936</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Rajasthan</div><div class="bar-track"><div class="bar-fill" style="width:55.6%;background:#7cb9e8"><span class="bar-val">851</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Telangana</div><div class="bar-track"><div class="bar-fill" style="width:54.4%;background:#9acfed"><span class="bar-val">833</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Andhra Pradesh</div><div class="bar-track"><div class="bar-fill" style="width:50.6%;background:#9acfed"><span class="bar-val">774</span></div></div></div>
+  </div>
+
+  <h3>1L Share by Region</h3>
+  <table>
+    <tr><th>Region</th><th>Total Cases (k)</th><th>Avg 1L Share %</th><th>Pattern</th></tr>
+    <tr><td>North</td><td>15,395</td><td>37.0%</td><td>Highest 1L preference</td></tr>
+    <tr><td>East &amp; Northeast</td><td>9,065</td><td>37.6%</td><td>Highest 1L share % but lowest volume</td></tr>
+    <tr><td>West &amp; Central</td><td>10,885</td><td>36.3%</td><td>Consistent with national average</td></tr>
+    <tr><td>South</td><td>13,655</td><td>36.1%</td><td>Slightly more jars, fewer 1L</td></tr>
+  </table>
+
+  <div class="callout">
+    <strong>📌 Key Finding — 1L shares are uniform, volume drives rank</strong>
+    Every state's 1L share is between 33% and 37%. This means the ranking is driven almost entirely by overall market volume, not by a special preference for 1L bottles. The bigger the state's market, the more 1L it consumes.
+  </div>
+
+  <h3><span class="tag sql">SQL</span> Query — Q3</h3>
+  <pre><span class="cm">-- Q3: Top 10 states by estimated 1L cases</span>
+<span class="kw">SELECT</span>
+  state_ut_name,
+  region,
+  total_monthly_cases_k,
+  <span class="fn">ROUND</span>(total_monthly_cases_k * share_1l, <span class="num-c">1</span>) <span class="kw">AS</span> cases_1l_k,
+  <span class="cm">-- Multiply total by the 1L fraction → estimated 1L cases</span>
+  <span class="fn">ROUND</span>(share_1l * <span class="num-c">100</span>, <span class="num-c">1</span>)                   <span class="kw">AS</span> pct_1l_of_state
+  <span class="cm">-- Convert decimal 0.36 → 36.0% for readability</span>
+<span class="kw">FROM</span>  state_sku_distribution
+<span class="kw">ORDER BY</span> cases_1l_k <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="num-c">10</span>;
+
+<span class="cm">-- ── Regional comparison using GROUP BY ──────────────────────</span>
+<span class="kw">SELECT</span>
+  region,
+  <span class="fn">COUNT</span>(*) <span class="kw">AS</span> state_count,
+  <span class="fn">SUM</span>(total_monthly_cases_k)              <span class="kw">AS</span> total_cases_k,
+  <span class="fn">ROUND</span>(<span class="fn">AVG</span>(share_1l) * <span class="num-c">100</span>, <span class="num-c">1</span>)          <span class="kw">AS</span> avg_1l_share_pct,
+  <span class="fn">ROUND</span>(<span class="fn">SUM</span>(total_monthly_cases_k * share_1l), <span class="num-c">0</span>) <span class="kw">AS</span> total_1l_cases_k
+<span class="kw">FROM</span>  state_sku_distribution
+<span class="kw">GROUP BY</span> region          <span class="cm">-- One output row per region</span>
+<span class="kw">ORDER BY</span> total_1l_cases_k <span class="kw">DESC</span>;</pre>
+
+  <h3><span class="tag py">Python</span> Code — Q3</h3>
+  <pre><span class="cm"># ── Q3: 1L demand by state ────────────────────────────────────</span>
+
+<span class="cm"># Calculate estimated 1L cases for every state</span>
+df[<span class="str">'cases_1l_k'</span>] = df[<span class="str">'total_monthly_cases_k'</span>] * df[<span class="str">'share_1l'</span>]
+<span class="cm"># This creates a new column: total cases × the 1L share fraction</span>
+
+<span class="cm"># Sort and pick top 10</span>
+top10_1l = df.sort_values(<span class="str">'cases_1l_k'</span>, ascending=<span class="kw">False</span>).head(<span class="num-c">10</span>)
+
+<span class="cm"># ── Grouped region comparison ─────────────────────────────────</span>
+region_1l = df.groupby(<span class="str">'region'</span>).agg(
+    state_count      = (<span class="str">'state_ut_name'</span>, <span class="str">'count'</span>),
+    total_cases_k    = (<span class="str">'total_monthly_cases_k'</span>, <span class="str">'sum'</span>),
+    avg_1l_share_pct = (<span class="str">'share_1l'</span>, <span class="kw">lambda</span> x: (x.mean() * <span class="num-c">100</span>).round(<span class="num-c">1</span>)),
+    total_1l_cases_k = (<span class="str">'cases_1l_k'</span>, <span class="str">'sum'</span>)
+).reset_index().sort_values(<span class="str">'total_1l_cases_k'</span>, ascending=<span class="kw">False</span>)
+<span class="cm"># .groupby('region') = GROUP BY region in SQL</span>
+<span class="cm"># .agg() = apply multiple aggregation functions at once (SUM, COUNT, AVG)</span>
+
+<span class="fn">print</span>(region_1l)
+
+<span class="cm"># ── Sorted bar chart ──────────────────────────────────────────</span>
+fig, ax = plt.subplots(figsize=(<span class="num-c">10</span>, <span class="num-c">6</span>))
+ax.barh(top10_1l[<span class="str">'state_ut_name'</span>][::-<span class="num-c">1</span>],
+        top10_1l[<span class="str">'cases_1l_k'</span>][::-<span class="num-c">1</span>], color=<span class="str">'#3b82d4'</span>)
+ax.set_xlabel(<span class="str">'Estimated 1L Cases per Month (k)'</span>)
+ax.set_title(<span class="str">'Top 10 States — Estimated 1L Monthly Cases'</span>)
+plt.tight_layout()
+plt.savefig(<span class="str">'q3_1l_demand.png'</span>, dpi=<span class="num-c">150</span>)
+plt.show()</pre>
+
+  <div class="callout tip">
+    <strong>💡 Business Insight — Q3</strong>
+    Maharashtra leads 1L demand at 1,530k cases/month. The 1L share percentage is nearly identical across all states (33–37%), so rank mirrors the overall market size. Ensuring strong 1L stock in the top 5 states covers over 40% of national 1L demand.
+  </div>
+</div>
+
+
+<div class="section" id="s5">
+  <div class="section-tag">Part 5 · Question 4</div>
+  <h2>What Is Bisleri's Estimated Market Share Across Indian States?</h2>
+  <p class="sub">Analysing the bisleri_share column and calculating estimated Bisleri cases per state</p>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="num">37.9%</div><div class="lbl">Bisleri weighted national share</div></div>
+    <div class="kpi green"><div class="num">23.8%</div><div class="lbl">Kinley (Coca-Cola)</div></div>
+    <div class="kpi amber"><div class="num">13.9%</div><div class="lbl">Aquafina (PepsiCo)</div></div>
+    <div class="kpi purple"><div class="num">#1</div><div class="lbl">Bisleri leads in every region</div></div>
+  </div>
+
+  <div class="callout warn">
+    <strong>⚠️ State-level share vs Weighted National Share — IMPORTANT</strong>
+    The <code>bisleri_share</code> column shows what fraction of that individual state's cases belong to Bisleri. The weighted national share (37.9%) is different — it weights each state's share by how many cases that state sells. Maharashtra's 36% is worth far more than Lakshadweep's 36% because Maharashtra sells 121× more cases. <strong>Always quote the weighted figure when describing national performance.</strong>
+  </div>
+
+  <h3>Top 10 States by Estimated Bisleri Cases</h3>
+  <table>
+    <tr><th>#</th><th>State</th><th>Total Cases (k)</th><th>Bisleri Share</th><th>Est. Bisleri Cases (k)</th></tr>
+    <tr><td class="rank">1</td><td>Maharashtra</td><td>4,250</td><td>~36%</td><td class="hi">≈1,530</td></tr>
+    <tr><td class="rank">2</td><td>Uttar Pradesh</td><td>3,900</td><td>~37%</td><td class="hi">≈1,443</td></tr>
+    <tr><td class="rank">3</td><td>Tamil Nadu</td><td>3,450</td><td>~32%</td><td class="hi">≈1,104</td></tr>
+    <tr><td class="rank">4</td><td>Karnataka</td><td>3,200</td><td>~38%</td><td class="hi">≈1,216</td></tr>
+    <tr><td class="rank">5</td><td>Gujarat</td><td>2,950</td><td>~40%</td><td>≈1,180</td></tr>
+    <tr><td class="rank">6</td><td>Delhi (NCT)</td><td>2,850</td><td>~38%</td><td>≈1,083</td></tr>
+    <tr><td class="rank">7</td><td>West Bengal</td><td>2,600</td><td>~35%</td><td>≈910</td></tr>
+    <tr><td class="rank">8</td><td>Telangana</td><td>2,450</td><td>~36%</td><td>≈882</td></tr>
+    <tr><td class="rank">9</td><td>Rajasthan</td><td>2,300</td><td>~39%</td><td>≈897</td></tr>
+    <tr><td class="rank">10</td><td>Andhra Pradesh</td><td>2,150</td><td>~34%</td><td>≈731</td></tr>
+  </table>
+
+  <h3>Bisleri Brand Share by Region</h3>
+  <table>
+    <tr><th>Region</th><th>Bisleri %</th><th>Kinley %</th><th>Aquafina %</th><th>Observation</th></tr>
+    <tr><td>West &amp; Central</td><td class="hi">41.6%</td><td>22.0%</td><td>12.0%</td><td>Bisleri's strongest region</td></tr>
+    <tr><td>North</td><td>39.5%</td><td>24.0%</td><td>14.0%</td><td>Strong but contested</td></tr>
+    <tr><td>East &amp; Northeast</td><td>36.0%</td><td>23.0%</td><td>13.5%</td><td>Moderate penetration</td></tr>
+    <tr><td>South</td><td>34.5%</td><td class="hi">24.3%</td><td class="hi">15.3%</td><td>Kinley + Aquafina together = 39.6%, more than Bisleri alone</td></tr>
+  </table>
+
+  <h3><span class="tag sql">SQL</span> Query — Q4 (Window Function)</h3>
+  <pre><span class="cm">-- Q4a: Top 10 states by estimated Bisleri cases</span>
+<span class="kw">SELECT</span>
+  state_ut_name,
+  region,
+  <span class="fn">ROUND</span>(bisleri_share * <span class="num-c">100</span>, <span class="num-c">1</span>)                        <span class="kw">AS</span> bisleri_share_pct,
+  <span class="fn">ROUND</span>(total_monthly_cases_k * bisleri_share, <span class="num-c">1</span>)       <span class="kw">AS</span> bisleri_cases_k
+<span class="kw">FROM</span>  state_sku_distribution
+<span class="kw">ORDER BY</span> bisleri_cases_k <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="num-c">10</span>;
+
+<span class="cm">-- Q4b: Weighted national Bisleri share (the correct way to quote national figures)</span>
+<span class="kw">SELECT</span>
+  <span class="fn">ROUND</span>(<span class="num-c">100</span> * <span class="fn">SUM</span>(total_monthly_cases_k * bisleri_share)
+              / <span class="fn">SUM</span>(total_monthly_cases_k), <span class="num-c">1</span>) <span class="kw">AS</span> weighted_bisleri_pct,
+  <span class="fn">ROUND</span>(<span class="num-c">100</span> * <span class="fn">SUM</span>(total_monthly_cases_k * kinley_share)
+              / <span class="fn">SUM</span>(total_monthly_cases_k), <span class="num-c">1</span>) <span class="kw">AS</span> weighted_kinley_pct,
+  <span class="fn">ROUND</span>(<span class="num-c">100</span> * <span class="fn">SUM</span>(total_monthly_cases_k * aquafina_share)
+              / <span class="fn">SUM</span>(total_monthly_cases_k), <span class="num-c">1</span>) <span class="kw">AS</span> weighted_aquafina_pct
+<span class="kw">FROM</span>  state_sku_distribution;
+
+<span class="cm">-- Q4c: Rank Bisleri inside each region using DENSE_RANK window function</span>
+<span class="kw">SELECT</span>
+  state_ut_name,
+  region,
+  <span class="fn">ROUND</span>(total_monthly_cases_k * bisleri_share, <span class="num-c">1</span>) <span class="kw">AS</span> bisleri_cases_k,
+  <span class="fn">DENSE_RANK</span>() <span class="kw">OVER</span> (
+    <span class="kw">PARTITION BY</span> region  <span class="cm">-- Start a fresh rank counter for each region</span>
+    <span class="kw">ORDER BY</span> total_monthly_cases_k * bisleri_share <span class="kw">DESC</span>
+  ) <span class="kw">AS</span> regional_rank
+<span class="kw">FROM</span>  state_sku_distribution
+<span class="kw">ORDER BY</span> region, regional_rank;
+<span class="cm">-- PARTITION BY region = "reset the rank number at the start of each region"</span>
+<span class="cm">-- DENSE_RANK() = no gaps (1,2,3 not 1,2,4) even if two states tie</span></pre>
+
+  <h3><span class="tag py">Python</span> Code — Q4</h3>
+  <pre><span class="cm"># ── Q4: Bisleri market share analysis ────────────────────────</span>
+
+<span class="cm"># Estimated Bisleri cases per state</span>
+df[<span class="str">'bisleri_cases_k'</span>] = df[<span class="str">'total_monthly_cases_k'</span>] * df[<span class="str">'bisleri_share'</span>]
+
+<span class="cm"># Weighted national share (correct method)</span>
+w_bisleri = (df[<span class="str">'bisleri_cases_k'</span>].sum() / df[<span class="str">'total_monthly_cases_k'</span>].sum() * <span class="num-c">100</span>).round(<span class="num-c">1</span>)
+<span class="fn">print</span>(<span class="fn">f</span><span class="str">'Weighted national Bisleri share: {w_bisleri}%'</span>)  <span class="cm"># → 37.9%</span>
+
+<span class="cm"># Simple (unweighted) average — DO NOT use for national reporting</span>
+simple_bisleri = (df[<span class="str">'bisleri_share'</span>].mean() * <span class="num-c">100</span>).round(<span class="num-c">1</span>)
+<span class="fn">print</span>(<span class="fn">f</span><span class="str">'Simple (unweighted) average: {simple_bisleri}%'</span>)
+<span class="cm"># The simple average treats tiny Lakshadweep the same as Maharashtra → misleading</span>
+
+<span class="cm"># Top 10 by Bisleri cases</span>
+top10_bisleri = df.sort_values(<span class="str">'bisleri_cases_k'</span>, ascending=<span class="kw">False</span>).head(<span class="num-c">10</span>)
+
+<span class="cm"># ── Regional stacked bar using seaborn ────────────────────────</span>
+brands = [<span class="str">'bisleri_share'</span>, <span class="str">'kinley_share'</span>, <span class="str">'aquafina_share'</span>, <span class="str">'campa_sure_share'</span>]
+region_brands = df.groupby(<span class="str">'region'</span>)[brands].mean() * <span class="num-c">100</span>
+region_brands.plot(kind=<span class="str">'bar'</span>, stacked=<span class="kw">True</span>, figsize=(<span class="num-c">10</span>, <span class="num-c">6</span>),
+                   color=[<span class="str">'#2A6FDB'</span>,<span class="str">'#2EB8BE'</span>,<span class="str">'#F59F42'</span>,<span class="str">'#e74c3c'</span>])
+plt.title(<span class="str">'Average Brand Share by Region'</span>)
+plt.ylabel(<span class="str">'Share %'</span>)
+plt.legend([<span class="str">'Bisleri'</span>,<span class="str">'Kinley'</span>,<span class="str">'Aquafina'</span>,<span class="str">'Campa Sure'</span>])
+plt.tight_layout()
+plt.savefig(<span class="str">'q4_bisleri_region.png'</span>, dpi=<span class="num-c">150</span>)
+plt.show()</pre>
+
+  <div class="callout tip">
+    <strong>💡 Business Insight — Q4</strong>
+    Bisleri leads nationally at 37.9% weighted share. Its strongest territory is West &amp; Central (41.6%). However, in the South, Kinley and Aquafina together (39.6%) outpace Bisleri (34.5%) — a competitive threat that needs active defence through promotions and distributor engagement in Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, and Kerala.
+  </div>
+</div>
+
+
+<div class="section" id="s6">
+  <div class="section-tag">Part 6 · Question 5</div>
+  <h2>How Many Distributors Are Available in Each State?</h2>
+  <p class="sub">Total distributor count, state ranking, cases per distributor, and coverage gaps</p>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="num">7,764</div><div class="lbl">Total distributors (all India)</div></div>
+    <div class="kpi green"><div class="num">6,300</div><div class="lbl">Avg cases per distributor (k)</div></div>
+    <div class="kpi amber"><div class="num">7,300</div><div class="lbl">Delhi — most cases/distributor</div></div>
+    <div class="kpi purple"><div class="num">0.998</div><div class="lbl">Correlation: distributors vs volume</div></div>
+  </div>
+
+  <h3>Coverage Analysis — Cases per Distributor</h3>
+  <table>
+    <tr><th>State</th><th>Cases (k)</th><th>Distributors</th><th>Cases/Distributor (k)</th><th>Coverage Status</th></tr>
+    <tr><td>Delhi (NCT)</td><td>2,850</td><td>~390</td><td class="hi">7.3k</td><td>High load — potential under-distribution</td></tr>
+    <tr><td>Maharashtra</td><td>4,250</td><td>~600</td><td>7.1k</td><td>High load — prioritise</td></tr>
+    <tr><td>Uttar Pradesh</td><td>3,900</td><td>~550</td><td>7.1k</td><td>High load</td></tr>
+    <tr><td>Tamil Nadu</td><td>3,450</td><td>~500</td><td>6.9k</td><td>Near average</td></tr>
+    <tr><td>Karnataka</td><td>3,200</td><td>~470</td><td>6.8k</td><td>Near average</td></tr>
+    <tr><td>Lakshadweep</td><td>35</td><td>~8</td><td>4.4k</td><td>Low load — fewer cases per distributor</td></tr>
+  </table>
+
+  <div class="callout">
+    <strong>📌 Near-perfect linear relationship</strong>
+    The scatter plot of distributors vs volume shows a correlation of 0.998 — almost perfectly straight line. Every state's distributor count is very proportional to its case volume. A dot far below the line would indicate a state with too many distributors for its size; far above would signal a gap.
+  </div>
+
+  <h3><span class="tag sql">SQL</span> Query — Q5</h3>
+  <pre><span class="cm">-- Q5a: States ranked by distributor count with cases-per-distributor</span>
+<span class="kw">SELECT</span>
+  state_ut_name,
+  region,
+  distributor_count,
+  total_monthly_cases_k,
+  <span class="fn">ROUND</span>(total_monthly_cases_k / distributor_count, <span class="num-c">1</span>) <span class="kw">AS</span> cases_per_distributor_k,
+  <span class="cm">-- Divide total cases by number of distributors = workload per distributor</span>
+  <span class="fn">RANK</span>() <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> distributor_count <span class="kw">DESC</span>) <span class="kw">AS</span> dist_rank
+<span class="kw">FROM</span>  state_sku_distribution
+<span class="kw">ORDER BY</span> distributor_count <span class="kw">DESC</span>;
+
+<span class="cm">-- Q5b: Regional distributor totals</span>
+<span class="kw">SELECT</span>
+  region,
+  <span class="fn">SUM</span>(distributor_count)                          <span class="kw">AS</span> total_distributors,
+  <span class="fn">ROUND</span>(<span class="fn">AVG</span>(distributor_count), <span class="num-c">0</span>)               <span class="kw">AS</span> avg_per_state,
+  <span class="fn">SUM</span>(total_monthly_cases_k)                      <span class="kw">AS</span> total_cases_k,
+  <span class="fn">ROUND</span>(<span class="fn">SUM</span>(total_monthly_cases_k)
+         / <span class="fn">SUM</span>(distributor_count), <span class="num-c">1</span>)             <span class="kw">AS</span> regional_cases_per_dist_k
+<span class="kw">FROM</span>  state_sku_distribution
+<span class="kw">GROUP BY</span> region
+<span class="kw">ORDER BY</span> total_distributors <span class="kw">DESC</span>;
+
+<span class="cm">-- Q5c: States with notably HIGH cases per distributor (potential coverage gap)</span>
+<span class="kw">WITH</span> avg_load <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> <span class="fn">AVG</span>(total_monthly_cases_k / distributor_count) <span class="kw">AS</span> avg_cpd
+  <span class="kw">FROM</span>  state_sku_distribution
+)
+<span class="kw">SELECT</span>
+  s.state_ut_name,
+  <span class="fn">ROUND</span>(s.total_monthly_cases_k / s.distributor_count, <span class="num-c">1</span>) <span class="kw">AS</span> cases_per_dist,
+  <span class="fn">ROUND</span>(a.avg_cpd, <span class="num-c">1</span>)                                    <span class="kw">AS</span> national_avg_cpd
+<span class="kw">FROM</span>  state_sku_distribution s, avg_load a
+<span class="kw">WHERE</span> s.total_monthly_cases_k / s.distributor_count &gt; a.avg_cpd * <span class="num-c">1.1</span>
+<span class="cm">-- Keep only states where load is 10%+ above the national average</span>
+<span class="kw">ORDER BY</span> cases_per_dist <span class="kw">DESC</span>;</pre>
+
+  <h3><span class="tag py">Python</span> Code — Q5</h3>
+  <pre><span class="cm"># ── Q5: Distributor analysis ──────────────────────────────────</span>
+
+<span class="cm"># Calculate cases per distributor for each state</span>
+df[<span class="str">'cases_per_dist_k'</span>] = df[<span class="str">'total_monthly_cases_k'</span>] / df[<span class="str">'distributor_count'</span>]
+
+<span class="cm"># National totals</span>
+<span class="fn">print</span>(<span class="fn">f</span><span class="str">"Total distributors: {df['distributor_count'].sum():,}"</span>)       <span class="cm"># 7,764</span>
+<span class="fn">print</span>(<span class="fn">f</span><span class="str">"National avg cases/dist: {df['cases_per_dist_k'].mean():.1f}k"</span>)
+
+<span class="cm"># ── Scatter chart: distributors vs volume ─────────────────────</span>
+fig, ax = plt.subplots(figsize=(<span class="num-c">10</span>, <span class="num-c">7</span>))
+ax.scatter(df[<span class="str">'total_monthly_cases_k'</span>],
+           df[<span class="str">'distributor_count'</span>],
+           color=<span class="str">'#2A6FDB'</span>, alpha=<span class="num-c">0.7</span>, s=<span class="num-c">60</span>)
+<span class="cm"># Annotate the biggest states so we can identify them</span>
+<span class="kw">for</span> _, row <span class="kw">in</span> df.nlargest(<span class="num-c">5</span>, <span class="str">'total_monthly_cases_k'</span>).iterrows():
+    ax.annotate(row[<span class="str">'state_ut_name'</span>],
+                (row[<span class="str">'total_monthly_cases_k'</span>], row[<span class="str">'distributor_count'</span>]),
+                fontsize=<span class="num-c">8</span>, xytext=(<span class="num-c">5</span>, <span class="num-c">5</span>), textcoords=<span class="str">'offset points'</span>)
+<span class="cm"># Add a trend line using numpy polyfit</span>
+z = np.polyfit(df[<span class="str">'total_monthly_cases_k'</span>], df[<span class="str">'distributor_count'</span>], <span class="num-c">1</span>)
+p = np.poly1d(z)
+ax.plot(sorted(df[<span class="str">'total_monthly_cases_k'</span>]),
+        p(sorted(df[<span class="str">'total_monthly_cases_k'</span>])),
+        <span class="str">'r--'</span>, alpha=<span class="num-c">0.5</span>, label=<span class="str">'Trend line'</span>)
+ax.set_xlabel(<span class="str">'Monthly Cases (k)'</span>)
+ax.set_ylabel(<span class="str">'Distributor Count'</span>)
+ax.set_title(<span class="str">'Distributors vs Volume by State'</span>)
+ax.legend()
+plt.tight_layout()
+plt.savefig(<span class="str">'q5_distributor_scatter.png'</span>, dpi=<span class="num-c">150</span>)
+plt.show()</pre>
+
+  <div class="callout tip">
+    <strong>💡 Business Insight — Q5</strong>
+    Distribution is tightly correlated with volume (r = 0.998). However, Delhi and Maharashtra have notably high cases-per-distributor ratios, suggesting they may benefit from additional distributors or route optimisation. Before adding distributors in small UTs, review if the coverage is already thin relative to their low volumes.
+  </div>
+</div>
+
+
+<div class="section" id="s7">
+  <div class="section-tag">Part 7 · Question 6</div>
+  <h2>What Are the Main Demand Drivers for Water Bottles?</h2>
+  <p class="sub">Analysing key_demand_driver column across states and regions</p>
+
+  <h3>Common Demand Driver Categories</h3>
+  <table>
+    <tr><th>Demand Driver</th><th>Primary States / Regions</th><th>Likely Pack Impact</th><th>Distribution Signal</th></tr>
+    <tr><td><strong>Tourism &amp; Pilgrimage</strong></td><td>Rajasthan, UP (Varanasi), Himachal, Uttarakhand, Goa, J&amp;K</td><td>High 500ml and 1L (convenient carry packs)</td><td>Seasonal spikes — increase stock before festivals and peak tourist seasons</td></tr>
+    <tr><td><strong>Office &amp; Workplace</strong></td><td>Delhi, Bangalore, Mumbai, Hyderabad, Chennai, Pune</td><td>High 20L jar demand (office dispensers)</td><td>Subscription-based B2B routes; prioritise jar logistics</td></tr>
+    <tr><td><strong>Wedding &amp; Events</strong></td><td>UP, Bihar, Rajasthan, MP, Chhattisgarh, Jharkhand</td><td>High 250ml and 500ml (event packs per guest)</td><td>Bulk pre-event ordering; plan ahead for wedding seasons</td></tr>
+    <tr><td><strong>Industrial &amp; Construction</strong></td><td>Gujarat, Maharashtra Industrial zones</td><td>Mostly 1L and 20L</td><td>Direct supply contracts with sites</td></tr>
+    <tr><td><strong>Rural &amp; Transitional</strong></td><td>East &amp; Northeast states, Bihar, Odisha</td><td>High 250ml (cheapest unit price)</td><td>Deeper rural distribution required; more mid-tier distributors</td></tr>
+    <tr><td><strong>Metro &amp; Modern Retail</strong></td><td>All metro cities — mixed pack demand</td><td>Balanced across 1L and 500ml with jars</td><td>Modern trade and quick-commerce channels dominate</td></tr>
+  </table>
+
+  <h3>How Demand Drivers Influence Decisions</h3>
+  <table>
+    <tr><th>Driver Type</th><th>Pack-Size Recommendation</th><th>Distribution Action</th></tr>
+    <tr><td>Offices (urban metros)</td><td>Stock extra 20L jars — 22% of Karnataka cases are jars</td><td>Build jar reverse-logistics (collection + cleaning) in metro corridors</td></tr>
+    <tr><td>Events &amp; weddings</td><td>Push 250ml bulk packs (Bihar 20% share, highest nationally)</td><td>Pre-event distributor stock allocation; partner with event caterers</td></tr>
+    <tr><td>Tourism hotspots</td><td>500ml and 1L are convenience-sized; stock at transit points</td><td>Station, highway, and airport outlets need reliable replenishment</td></tr>
+    <tr><td>Rural / cost-sensitive</td><td>250ml at MRP ₹10–15; resist price inflation here</td><td>Extend distributor reach into talukas, not just district HQs</td></tr>
+  </table>
+
+  <h3><span class="tag sql">SQL</span> Query — Q6</h3>
+  <pre><span class="cm">-- Q6: Analyse key demand drivers by region</span>
+<span class="kw">SELECT</span>
+  region,
+  key_demand_driver,
+  <span class="fn">COUNT</span>(*) <span class="kw">AS</span> state_count,
+  <span class="fn">SUM</span>(total_monthly_cases_k) <span class="kw">AS</span> total_cases_k,
+  <span class="fn">ROUND</span>(<span class="fn">AVG</span>(share_250ml) * <span class="num-c">100</span>, <span class="num-c">1</span>) <span class="kw">AS</span> avg_250ml_pct,
+  <span class="fn">ROUND</span>(<span class="fn">AVG</span>(share_20l_bulk) * <span class="num-c">100</span>, <span class="num-c">1</span>) <span class="kw">AS</span> avg_20l_pct
+<span class="kw">FROM</span> state_sku_distribution
+<span class="kw">GROUP BY</span> region, key_demand_driver
+<span class="kw">ORDER BY</span> region, total_cases_k <span class="kw">DESC</span>;
+
+<span class="cm">-- Q6b: States with 250ml share above national weighted avg (event/rural markets)</span>
+<span class="kw">SELECT</span>
+  state_ut_name,
+  region,
+  key_demand_driver,
+  <span class="fn">ROUND</span>(share_250ml * <span class="num-c">100</span>, <span class="num-c">1</span>) <span class="kw">AS</span> pct_250ml
+<span class="kw">FROM</span>  state_sku_distribution
+<span class="kw">WHERE</span> share_250ml &gt;= <span class="num-c">0.18</span>   <span class="cm">-- Above 18%; national weighted avg is 15.9%</span>
+<span class="kw">ORDER BY</span> share_250ml <span class="kw">DESC</span>;
+<span class="cm">-- Returns: Bihar 20%, Chhattisgarh/Jharkhand/MP/Manipur/Tripura/UP all 18%</span>
+
+<span class="cm">-- Q6c: States with 20L jar share above 20% (office/metro demand)</span>
+<span class="kw">SELECT</span>
+  state_ut_name,
+  region,
+  key_demand_driver,
+  <span class="fn">ROUND</span>(share_20l_bulk * <span class="num-c">100</span>, <span class="num-c">1</span>) <span class="kw">AS</span> pct_20l
+<span class="kw">FROM</span>  state_sku_distribution
+<span class="kw">WHERE</span> share_20l_bulk &gt;= <span class="num-c">0.20</span>
+<span class="kw">ORDER BY</span> share_20l_bulk <span class="kw">DESC</span>;
+<span class="cm">-- Returns: Karnataka (~22%), Delhi, Telangana — all major metro markets</span></pre>
+
+  <h3><span class="tag py">Python</span> Code — Q6</h3>
+  <pre><span class="cm"># ── Q6: Demand drivers analysis ───────────────────────────────</span>
+
+<span class="cm"># States with high 250ml share (event/rural drivers)</span>
+event_markets = df[df[<span class="str">'share_250ml'</span>] &gt;= <span class="num-c">0.18</span>][[
+    <span class="str">'state_ut_name'</span>, <span class="str">'region'</span>, <span class="str">'share_250ml'</span>, <span class="str">'key_demand_driver'</span>
+]].sort_values(<span class="str">'share_250ml'</span>, ascending=<span class="kw">False</span>)
+<span class="fn">print</span>(<span class="str">'=== High 250ml (event / rural) markets ==='</span>)
+<span class="fn">print</span>(event_markets)
+
+<span class="cm"># States with high 20L jar share (office/metro drivers)</span>
+jar_markets = df[df[<span class="str">'share_20l_bulk'</span>] &gt;= <span class="num-c">0.20</span>][[
+    <span class="str">'state_ut_name'</span>, <span class="str">'region'</span>, <span class="str">'share_20l_bulk'</span>, <span class="str">'key_demand_driver'</span>
+]].sort_values(<span class="str">'share_20l_bulk'</span>, ascending=<span class="kw">False</span>)
+<span class="fn">print</span>(<span class="str">'=== High 20L jar (office/metro) markets ==='</span>)
+<span class="fn">print</span>(jar_markets)
+
+<span class="cm"># ── Seaborn heatmap of pack shares by region ─────────────────</span>
+region_mix = df.groupby(<span class="str">'region'</span>)[[
+    <span class="str">'share_250ml'</span>, <span class="str">'share_500ml'</span>, <span class="str">'share_1l'</span>,
+    <span class="str">'share_2l'</span>, <span class="str">'share_20l_bulk'</span>
+]].mean() * <span class="num-c">100</span>
+region_mix.columns = [<span class="str">'250ml'</span>, <span class="str">'500ml'</span>, <span class="str">'1L'</span>, <span class="str">'2L'</span>, <span class="str">'20L Jar'</span>]
+
+fig, ax = plt.subplots(figsize=(<span class="num-c">9</span>, <span class="num-c">4</span>))
+sns.heatmap(region_mix, annot=<span class="kw">True</span>, fmt=<span class="str">'.1f'</span>,
+            cmap=<span class="str">'Blues'</span>, ax=ax, linewidths=<span class="num-c">0.5</span>)
+<span class="cm"># annot=True  = show the number inside each cell</span>
+<span class="cm"># fmt='.1f'   = show one decimal place</span>
+<span class="cm"># cmap='Blues' = colour cells from light (low) to dark (high)</span>
+ax.set_title(<span class="str">'Average Pack Share % by Region (Heat Matrix)'</span>)
+plt.tight_layout()
+plt.savefig(<span class="str">'q6_heatmap.png'</span>, dpi=<span class="num-c">150</span>)
+plt.show()</pre>
+
+  <div class="callout tip">
+    <strong>💡 Business Insight — Q6</strong>
+    Demand drivers directly determine which pack size to prioritise. Office-heavy metros need jar infrastructure; event and rural markets need affordable 250ml packs; tourist corridors need well-stocked 500ml and 1L lines. Aligning SKU allocation with the demand driver — not just with volume — creates more targeted, profitable distribution.
+  </div>
+</div>
+
+
+<div class="section" id="s8">
+  <div class="section-tag">Part 8</div>
+  <h2>Power BI Dashboard — Step-by-Step Guide</h2>
+  <p class="sub">From Excel import to a 3-page interactive report</p>
+
+  <h3>Step A — Import &amp; Clean in Power Query</h3>
+  <ol class="steps">
+    <li><strong>Open Power BI Desktop</strong> → Home → Get data → Excel workbook → select your file.</li>
+    <li><strong>Remove top rows</strong> → Transform data → Remove rows → Remove top rows: 3 (deletes the title lines above the header).</li>
+    <li><strong>Promote headers</strong> → Transform → Use first row as headers (row 4 becomes the column names).</li>
+    <li><strong>Remove TOTAL row</strong> → Click the state_id column filter → untick TOTAL.</li>
+    <li><strong>Fix share column types</strong> → Select all share_ columns (hold Ctrl) → Data type → Decimal number.</li>
+    <li><strong>Close &amp; Apply</strong> → Home → Close &amp; Apply. The table loads with 36 rows.</li>
+  </ol>
+
+  <h3>Step B — Unpivot Pack Columns (for Donut &amp; Stacked Charts)</h3>
+  <div class="callout">
+    <strong>Why unpivot?</strong>
+    Power BI's donut and stacked bar charts need data in "long" format: one row per state per pack size (180 rows total), not 5 separate share columns on one row.
+  </div>
+  <ol class="steps">
+    <li>In Power Query, select the five share_ columns: share_250ml, share_500ml, share_1l, share_2l, share_20l_bulk.</li>
+    <li>Transform → Unpivot columns. Two new columns appear: Attribute and Value.</li>
+    <li>Rename: Attribute → pack_size, Value → share.</li>
+    <li>Add column → Custom column: <code>cases_k = [total_monthly_cases_k] * [share]</code></li>
+    <li>Close &amp; Apply. You now have 180 rows (36 states × 5 packs).</li>
+  </ol>
+
+  <h3>Step C — DAX Measures</h3>
+  <table>
+    <tr><th>Measure Name</th><th>DAX Formula</th><th>SQL Equivalent</th><th>Result</th></tr>
+    <tr><td>Total Cases</td><td><code>SUM(Stock[total_monthly_cases_k])</code></td><td><code>SUM(total_monthly_cases_k)</code></td><td>49,000</td></tr>
+    <tr><td>Avg Cases per State</td><td><code>AVERAGE(Stock[total_monthly_cases_k])</code></td><td><code>AVG(total_monthly_cases_k)</code></td><td>1,361</td></tr>
+    <tr><td>Cases 1L</td><td><code>SUMX(Stock, Stock[total_monthly_cases_k] * Stock[share_1l])</code></td><td><code>SUM(total * share_1l)</code></td><td>17,607</td></tr>
+    <tr><td>1L Share %</td><td><code>DIVIDE([Cases 1L], [Total Cases])</code></td><td><code>cases_1l / total</code></td><td>35.9%</td></tr>
+    <tr><td>Bisleri Cases</td><td><code>SUMX(Stock, Stock[total_monthly_cases_k] * Stock[bisleri_share])</code></td><td><code>SUM(total * bisleri_share)</code></td><td>~18,576</td></tr>
+    <tr><td>North Cases</td><td><code>CALCULATE([Total Cases], Stock[region]="North")</code></td><td><code>WHERE region='North'</code></td><td>15,395</td></tr>
+    <tr><td>Cases per Distributor</td><td><code>DIVIDE([Total Cases], SUM(Stock[distributor_count]))</code></td><td><code>SUM(cases)/SUM(dist)</code></td><td>6.3k</td></tr>
+  </table>
+
+  <h3>Step D — Dashboard 1: Overview</h3>
+  <table>
+    <tr><th>Visual</th><th>Type</th><th>Axis / Values / Legend</th><th>Format Tips</th></tr>
+    <tr><td>Total Cases card</td><td>Card</td><td>Fields: Total Cases measure</td><td>Title: "Cases per month"; set units to Millions</td></tr>
+    <tr><td>States count card</td><td>Card</td><td>Fields: Count distinct of state_id</td><td>Title: "States &amp; UTs"</td></tr>
+    <tr><td>Pack size donut</td><td>Donut</td><td>Legend: pack_size · Values: Sum of cases_k (unpivoted table)</td><td>Legend at bottom; detail labels on</td></tr>
+    <tr><td>Top 10 states bar</td><td>Clustered bar</td><td>Y-axis: state_ut_name · X-axis: Total Cases · Filters: Top N 10</td><td>Sort descending; data labels on</td></tr>
+    <tr><td>Region slicer</td><td>Slicer</td><td>Field: region</td><td>Style: Tile; allow multi-select</td></tr>
+  </table>
+
+  <h3>Step E — Dashboard 2: Pack Size &amp; Region</h3>
+  <table>
+    <tr><th>Visual</th><th>Type</th><th>Key Fields</th><th>What it Shows</th></tr>
+    <tr><td>Pack mix by region</td><td>100% Stacked bar</td><td>Y-axis: region · Legend: pack_size · Values: cases_k</td><td>All 4 regions on the same % scale so you can compare them fairly</td></tr>
+    <tr><td>Jars vs 250ml</td><td>Clustered column</td><td>X-axis: state_ut_name · Y-axis: Cases 20L &amp; Cases 250ml measures</td><td>Side-by-side bar shows which states are jar-first vs event-pack-first</td></tr>
+    <tr><td>Heat matrix</td><td>Matrix visual</td><td>Rows: region · Columns: pack_size · Values: Average of share</td><td>Format → Cell elements → Background colour → Gradient; darkest = 1L</td></tr>
+  </table>
+
+  <h3>Step F — Dashboard 3: Brands &amp; Distribution</h3>
+  <table>
+    <tr><th>Visual</th><th>Type</th><th>Key Fields</th><th>What it Shows</th></tr>
+    <tr><td>Brand share by region</td><td>Stacked column</td><td>X-axis: region · Y-axis: Bisleri, Kinley, Aquafina, Campa Sure measures</td><td>How brand share shifts across regions; South is the alert zone</td></tr>
+    <tr><td>Distributors vs volume</td><td>Scatter</td><td>X-axis: total_monthly_cases_k · Y-axis: distributor_count · Details: state_ut_name</td><td>Near-linear; outliers = coverage problems</td></tr>
+    <tr><td>Problems table</td><td>Table</td><td>problem_id, problem_statement, severity, affected area</td><td>Conditional colour: High = red, Medium = amber</td></tr>
+    <tr><td>Severity slicer</td><td>Slicer</td><td>Field: severity</td><td>Filter to High only to see the worst problems</td></tr>
+  </table>
+
+  <div class="callout warn">
+    <strong>⚠️ Common Power BI Mistakes to Avoid</strong>
+    1. Loading the TOTAL row — always filter it out in Power Query before hitting Close &amp; Apply.<br />
+    2. Keeping share columns as text type — they can't be summed or averaged until you change them to Decimal Number.<br />
+    3. Using simple average instead of SUMX for weighted measures — always use SUMX when multiplying two columns.<br />
+    4. Too many visuals per page — stick to 3–4 per page; each visual should answer one question.
+  </div>
+</div>
+
+
+<div class="section" id="s9">
+  <div class="section-tag">Part 9</div>
+  <h2>Final Business Insights &amp; Recommendations</h2>
+  <p class="sub">What the data says and what to do about it</p>
+
+  <h3>Key Findings Summary</h3>
+  <div class="insight-grid">
+    <div class="insight-card">
+      <div class="ico">🏆</div>
+      <h4>Top 10 States by Monthly Cases</h4>
+      <p>Maharashtra (4,250k) · UP (3,900k) · Tamil Nadu (3,450k) · Karnataka (3,200k) · Gujarat (2,950k) · Delhi (2,850k) · West Bengal (2,600k) · Telangana (2,450k) · Rajasthan (2,300k) · Andhra Pradesh (2,150k). These 10 states = ~56% of national volume.</p>
+    </div>
+    <div class="insight-card">
+      <div class="ico">📦</div>
+      <h4>Best-Selling Bottle Size</h4>
+      <p><strong>1 Litre (1L) at 35.9%</strong> — dominant in every single state and UT. 500ml is second (23.4%). 2L is the weakest at 10.1%. 1L is the anchor SKU that should never face a stock-out.</p>
+    </div>
+    <div class="insight-card">
+      <div class="ico">💧</div>
+      <h4>Top 10 States by 1L Demand</h4>
+      <p>Mirrors the top 10 by total volume since 1L share is uniform (33–37%) everywhere. Maharashtra leads at 1,530k 1L cases/month. All top 10 states together account for over 60% of national 1L volume.</p>
+    </div>
+    <div class="insight-card">
+      <div class="ico">🏅</div>
+      <h4>Bisleri National Performance</h4>
+      <p>Weighted national share: <strong>37.9%</strong>. Strongest in West &amp; Central (41.6%) and North (39.5%). Alert: In the South, Kinley + Aquafina together (39.6%) outpace Bisleri (34.5%). South needs active brand defence.</p>
+    </div>
+    <div class="insight-card">
+      <div class="ico">🚚</div>
+      <h4>Distributor Coverage</h4>
+      <p>7,764 total distributors. Near-perfect linear correlation with volume (r = 0.998). Delhi and Maharashtra have the highest cases-per-distributor (7.3k and 7.1k), suggesting they could absorb more distributors. Lakshadweep is at 4.4k — relatively over-distributed for its tiny volume.</p>
+    </div>
+    <div class="insight-card">
+      <div class="ico">📍</div>
+      <h4>Main Demand Drivers</h4>
+      <p>Office/workplace → 20L jars (Karnataka 22%, Delhi, Telangana). Events/weddings → 250ml (Bihar 20%, UP/MP). Tourism → 500ml &amp; 1L. Rural/cost-sensitive → 250ml. Aligning SKU mix with local demand driver is the most impactful optimisation lever.</p>
+    </div>
+  </div>
+
+  <h3>Distribution Problems (from Problem_Statements sheet)</h3>
+  <table>
+    <tr><th>ID</th><th>Problem</th><th>Affects</th><th>Severity</th><th>Recommended Fix</th></tr>
+    <tr><td>PS-01</td><td>Counterfeit &amp; lookalike bottles at transit hubs</td><td>1L, 500ml (UP, Bihar, WB, Delhi)</td><td><span class="tag high">High</span></td><td>QR batch codes on every case; scanner at transit points</td></tr>
+    <tr><td>PS-02</td><td>Price war &amp; margin compression (₹15 vs ₹20 MRP)</td><td>1L, 250ml (pan-India)</td><td><span class="tag high">High</span></td><td>Bundled value packs; loyalty programmes for retailers</td></tr>
+    <tr><td>PS-03</td><td>Returnable 20L jar logistics &amp; reverse supply</td><td>20L jar (MH, KA, DL, TS, TN)</td><td><span class="tag high">High</span></td><td>Jar tracking system; dedicated return routes</td></tr>
+    <tr><td>PS-04</td><td>High freight on heavy packs</td><td>2L, 20L, East &amp; NE</td><td><span class="tag med">Medium</span></td><td>Regional warehousing closer to East &amp; NE markets</td></tr>
+    <tr><td>PS-05</td><td>EPR plastic waste &amp; rPET cost compliance</td><td>All PET sizes</td><td><span class="tag high">High</span></td><td>Invest in rPET supply chain; comply with EPR mandates</td></tr>
+    <tr><td>PS-06</td><td>Low differentiation in RO water quality claims</td><td>500ml, 1L (pan-India)</td><td><span class="tag med">Medium</span></td><td>Mineral addition / TDS branding to differentiate</td></tr>
+  </table>
+
+  <h3>Practical Business Recommendations</h3>
+  <ol class="steps">
+    <li><strong>Never allow 1L stock-outs</strong> — It is 35.9% of national volume and leads in all 36 markets. Any supply disruption disproportionately hurts revenue. Build a minimum 3-week safety stock in top-10 states.</li>
+    <li><strong>Defend the South aggressively</strong> — Bisleri's 34.5% in South is below its national 37.9%. Kinley and Aquafina together hold 39.6% there. Increase promotions, retailer incentives, and brand visibility in Tamil Nadu, Karnataka, and Kerala.</li>
+    <li><strong>Build jar infrastructure in metros</strong> — Karnataka (22%), Delhi, Telangana, and Tamil Nadu are jar-first markets. Invest in 20L jar return-logistics, cleanliness certification, and subscription models for offices.</li>
+    <li><strong>Stock 250ml for event markets</strong> — Bihar (20%), UP, MP, Chhattisgarh, Jharkhand, and Tripura are high-250ml states driven by weddings and events. Pre-load distributors before major festival/wedding seasons (Nov–Feb, May).</li>
+    <li><strong>Review distributor coverage in Delhi and Maharashtra</strong> — Both have cases-per-distributor ratios above 7k, among the highest nationally. Evaluate whether adding 50–100 distributors each would improve service levels.</li>
+    <li><strong>Tackle the four High-severity problems immediately</strong> — Counterfeits (PS-01), margin erosion (PS-02), jar logistics (PS-03), and EPR compliance (PS-05) are all rated High and span pan-India or multiple large states. Assign an owner and deadline to each.</li>
+    <li><strong>Use weighted national figures in all external reporting</strong> — The simple average of bisleri_share across 36 rows is misleading. Always use the volume-weighted calculation: SUM(cases × brand_share) / SUM(cases) = 37.9% for Bisleri.</li>
+  </ol>
+
+  <div class="callout danger">
+    <strong>⚠️ Disclaimer</strong>
+    All volume figures in this dataset are <em>estimated / modelled</em> figures, not audited sales data. Treat them as directional guidance. Before making major capital or inventory decisions, verify against actual distributor invoices and scanner data.
+  </div>
+
+  <hr />
+
+  <h3>Quick Cheat Sheet — SQL Commands Used</h3>
+  <table>
+    <tr><th>Purpose</th><th>Commands</th></tr>
+    <tr><td>Create / change structure</td><td><code>CREATE TABLE</code>, <code>ALTER TABLE</code>, <code>DROP TABLE</code>, <code>TRUNCATE</code></td></tr>
+    <tr><td>Add / change data</td><td><code>INSERT INTO</code>, <code>UPDATE</code>, <code>DELETE</code></td></tr>
+    <tr><td>Read data</td><td><code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, <code>ORDER BY</code>, <code>LIMIT</code></td></tr>
+    <tr><td>Summarise data</td><td><code>COUNT()</code>, <code>SUM()</code>, <code>AVG()</code>, <code>MIN()</code>, <code>MAX()</code>, <code>GROUP BY</code></td></tr>
+    <tr><td>Filter groups</td><td><code>HAVING</code></td></tr>
+    <tr><td>Conditional logic</td><td><code>CASE WHEN … THEN … ELSE … END</code></td></tr>
+    <tr><td>Pattern matching</td><td><code>LIKE 'U%'</code></td></tr>
+    <tr><td>Missing data</td><td><code>IS NULL</code>, <code>IS NOT NULL</code></td></tr>
+    <tr><td>Advanced / multi-step</td><td><code>WITH … AS (CTE)</code>, <code>JOIN</code>, <code>UNION ALL</code></td></tr>
+    <tr><td>Window / ranking</td><td><code>RANK() OVER()</code>, <code>DENSE_RANK() OVER()</code>, <code>PARTITION BY</code>, running <code>SUM() OVER()</code></td></tr>
+    <tr><td>Reusable objects</td><td><code>CREATE VIEW</code>, <code>CREATE INDEX</code></td></tr>
+  </table>
+</div>
+
+
+<div class="footer">
+  Made with IBM Bob
+</div>
+
+</div>
+</body>
+</html>
